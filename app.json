@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "MeatMeets Admin",
+    "slug": "meatmeets-admin",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.syedlukman.MeatMeetsAdmin",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.syedlukman.MeatMeetsAdmin",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-font",
+      "expo-status-bar"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "29329b3c-b7f8-4ece-9bf6-b93707dbb469"
+      }
+    },
+    "owner": "sai_krishna_123"
+  }
+}

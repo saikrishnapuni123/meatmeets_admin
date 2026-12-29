@@ -4,6 +4,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
 import { api } from './src/api';
+import CouponsScreen from './src/CouponsScreen';
 import OrdersScreen from './src/OrdersScreen';
 import SettingsScreen from './src/SettingsScreen';
 import SignInScreen from './src/SignInScreen';
@@ -34,6 +35,7 @@ export default function App() {
           >
             <Tab.Screen name="Orders" component={OrdersScreen} options={{ tabBarIcon: icon('receipt-outline') }} />
             <Tab.Screen name="Stock" component={StockScreen} options={{ tabBarIcon: icon('cube-outline'), title: 'Stock and prices' }} />
+            <Tab.Screen name="Coupons" component={CouponsScreen} options={{ tabBarIcon: icon('pricetag-outline') }} />
             <Tab.Screen name="Shop" component={SettingsScreen} options={{ tabBarIcon: icon('storefront-outline'), title: 'Shop settings' }} />
           </Tab.Navigator>
         </NavigationContainer>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, FlatList, KeyboardAvoidingView, Text, View } from 'react-native';
 import { api, errorText, Product, toPaise } from './api';
+import { AddItemForm } from './AddItemForm';
 import { Button, colors, ErrorText, Field, styles, Toggle } from './ui';
 import { useLoad } from './useLoad';
 
@@ -104,6 +105,11 @@ function ProductCard({ product, onSaved }: { product: Product; onSaved: () => Pr
 
 export default function StockScreen() {
   const { data, error, reload } = useLoad(api.products);
+  const [isAdding, setIsAdding] = useState(false);
+  const done = () => {
+    setIsAdding(false);
+    reload();
+  };
   return (
     <KeyboardAvoidingView behavior="padding" style={styles.screen}>
       <FlatList
@@ -115,7 +121,16 @@ export default function StockScreen() {
         // Keeps a half-typed card when it scrolls away.
         removeClippedSubviews={false}
         windowSize={101}
-        ListHeaderComponent={<ErrorText>{error}</ErrorText>}
+        ListHeaderComponent={
+          <View style={{ gap: 12 }}>
+            <ErrorText>{error}</ErrorText>
+            {isAdding ? (
+              <AddItemForm onDone={done} onCancel={() => setIsAdding(false)} />
+            ) : (
+              <Button title="Add item" onPress={() => setIsAdding(true)} />
+            )}
+          </View>
+        }
         ListEmptyComponent={
           data ? (
             <Text style={styles.empty}>No products</Text>

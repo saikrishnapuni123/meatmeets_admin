@@ -1,19 +1,22 @@
 import React from 'react';
 import {
   ActivityIndicator,
+  Pressable,
   StyleSheet,
   Switch,
   Text,
   TextInput,
   TextInputProps,
-  TouchableOpacity,
   View,
 } from 'react-native';
 
 /** The customer app's palette. */
 export const colors = {
-  brand: '#C8201E',
-  background: '#FAF8F6',
+  brand: '#7E0809',
+  gold: '#805B18',
+  /** While a button is pressed. */
+  hover: '#A77B2E',
+  background: '#F8F5EF',
   surface: '#FFFFFF',
   text: '#1C1410',
   muted: '#6B5E54',
@@ -35,18 +38,24 @@ export function Button({
   outline?: boolean;
 }) {
   return (
-    <TouchableOpacity
+    <Pressable
       accessibilityRole="button"
-      style={[styles.button, outline && styles.outline, busy && { opacity: 0.5 }]}
+      style={({ pressed }) => [
+        styles.button,
+        outline && styles.outline,
+        busy && { opacity: 0.5 },
+        pressed && { borderColor: colors.hover },
+        pressed && !outline && { backgroundColor: colors.hover },
+      ]}
       onPress={onPress}
       disabled={busy}
     >
       {busy ? (
-        <ActivityIndicator color={outline ? colors.brand : colors.surface} />
+        <ActivityIndicator color={outline ? colors.gold : colors.surface} />
       ) : (
-        <Text style={[styles.buttonText, outline && { color: colors.brand }]}>{title}</Text>
+        <Text style={[styles.buttonText, outline && { color: colors.gold }]}>{title}</Text>
       )}
-    </TouchableOpacity>
+    </Pressable>
   );
 }
 
@@ -122,6 +131,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 16,
   },
-  outline: { backgroundColor: colors.surface },
+  outline: { backgroundColor: colors.surface, borderColor: colors.gold },
   buttonText: { color: colors.surface, fontSize: 16, fontWeight: '600' },
 });

@@ -10,6 +10,7 @@ export type Order = {
   _id: string;
   orderNumber: string;
   createdAt: string;
+  deliveryDate?: string;
   status: OrderStatus;
   nextStatus?: OrderStatus;
   items: { sku: string; name: string; label?: string; quantity: number }[];

@@ -71,6 +71,15 @@ function OrderCard({ order, onMoved }: { order: Order; onMoved: () => Promise<vo
           minute: '2-digit',
         })}
       </Text>
+      {order.deliveryDate ? (
+        <Text style={styles.text}>
+          Deliver on {new Date(order.deliveryDate).toLocaleDateString('en-IN', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'short',
+          })}
+        </Text>
+      ) : null}
       <View>
         {order.items.map((item) => (
           <Text key={item.sku} style={styles.text}>
